@@ -1,0 +1,8 @@
+# Local preprocessing, inference and evaluation
+# Python 3.10 recommended; model serialization can be version-sensitive.
+numpy>=1.23,<2
+pandas>=1.5,<3
+scikit-learn==1.7.2
+joblib>=1.2,<2
+matplotlib>=3.6,<4
+# AWS notebook only (optional): boto3, sagemaker
