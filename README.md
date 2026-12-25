@@ -9,16 +9,19 @@ AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository. DOI: 
 The six raw inputs are Type, Air temperature [K], Process temperature [K], Rotational speed [rpm], Torque [Nm], and Tool wear [min]. The target is Machine failure. Identifier fields and failure-mode indicators are not used as model features.
 
 ## Main files
-- `ai4i2020.csv`: original dataset
-- `01_Data_Preparation.ipynb`: feature selection, one-hot encoding, split, scaling and saved preprocessing artifacts
-- `02_Model_Training.ipynb`: Random Forest training and evaluation
-- `03_AWS_Deployment_GitHub_Clean.ipynb`: SageMaker/S3 model packaging and deployment attempt; **AWS endpoint creation was blocked by IAM permissions**
-- `04_Testing_Evaluation.ipynb`: local model testing and evaluation
-- `X_train.csv`, `X_test.csv`, `y_train.csv`, `y_test.csv`: processed datasets
-- `scaler.joblib`, `feature_columns.joblib`: saved preprocessing artifacts
-- `random_forest_model.joblib`: saved trained model
-- `phase5_evaluation_results.csv`, `phase5_confusion_matrix.webp`: evaluation evidence
-- `predict.py`, `example_input.json`, `test_predict.py`: local inference example and tests
+
+- `05_Dataset/ai4i2020.csv`: Original AI4I 2020 dataset.
+- `01_Data_Preparation/01_Data_Preparation.ipynb`: Feature selection, encoding, splitting, and scaling.
+- `02_Model_Training/02_Model_Training.ipynb`: Random Forest model training and evaluation.
+- `03_AWS_Deployment/03_AWS_Deployment_GitHub_Clean.ipynb`: AWS SageMaker deployment attempt; endpoint creation was blocked by IAM permissions.
+- `04_Testing_Evaluation/04_Testing_Evaluation.ipynb`: Local model testing and evaluation.
+- `01_Data_Preparation/X_train.csv`, `X_test.csv`, `y_train.csv`, `y_test.csv`: Processed training and testing datasets.
+- `06_Model_Artifacts/scaler.joblib`, `feature_columns.joblib`: Saved preprocessing artifacts.
+- `06_Model_Artifacts/random_forest_model.joblib`: Saved trained Random Forest model.
+- `04_Testing_Evaluation/phase5_evaluation_results.csv`, `phase5_confusion_matrix.png`: Evaluation results.
+- `predict.py`, `example_input.json`, `test_predict.py`: Local inference and tests.
+- `requirements.txt`: Python dependencies.
+- `data_dictionary.md`: Dataset feature descriptions.
 
 ## Setup
 Use Python 3.10 where possible. The project deployment notebook documents a **scikit-learn 1.2.2** compatible environment; serialized models may require the original compatible scikit-learn version. Install packages:
@@ -30,12 +33,17 @@ python -m pip install -r requirements.txt
 If loading the model fails due to a version mismatch, recreate it by running `01_Data_Preparation.ipynb` and `02_Model_Training.ipynb` with the dataset in the same working directory. The notebooks save files to the current working directory.
 
 ## Train and evaluate
-1. Place `ai4i2020.csv` beside the notebooks.
-2. Run `01_Data_Preparation.ipynb` in order. It creates the train/test CSV files and preprocessing artifacts.
-3. Run `02_Model_Training.ipynb` in order. It trains a Random Forest with 100 trees, random_state=42 and balanced class weights, then saves `random_forest_model.joblib`.
-4. Review `04_Testing_Evaluation.ipynb`. **Important:** this notebook expects `random_forest_deploy.joblib`, a deployment-compatible retrained artifact, which is not among the original 14 submitted files. The provided `predict.py` uses `random_forest_model.joblib` instead.
+1. The original dataset is stored in `05_Dataset/ai4i2020.csv`.
+2. Open `01_Data_Preparation/01_Data_Preparation.ipynb`. To rerun it, make sure its dataset path points to `05_Dataset/ai4i2020.csv`, or place a working copy of the CSV in the notebook's expected location.
+3. Run the data preparation notebook in order. It creates the training/testing datasets and preprocessing artifacts.
+4. Open `02_Model_Training/02_Model_Training.ipynb`. Make sure it can access the prepared datasets and preprocessing files before running it. It trains a Random Forest with 100 trees, `random_state=42`, and balanced class weights.
+5. The saved model and preprocessing files are provided in `06_Model_Artifacts/`.
+6. Review `04_Testing_Evaluation/04_Testing_Evaluation.ipynb` and the evaluation results in the same folder. The notebook expects `random_forest_deploy.joblib`, a deployment-compatible retrained artifact that is not included in this repository. The provided `predict.py` uses `random_forest_model.joblib` instead.
+
 
 ## Local prediction
+
+The trained model and preprocessing artifacts are stored in `06_Model_Artifacts/`. Before running `predict.py`, ensure that the script's model, scaler, and feature-column paths point to this folder. The inference commands below are intended to run from the repository's main directory.
 The example client accepts **raw**, unscaled machine readings and applies the saved scaler and one-hot encoding before inference.
 
 ```bash
