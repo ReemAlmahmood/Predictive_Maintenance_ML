@@ -1,0 +1,15 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.pyc
+.DS_Store
+.aws/
+*.pem
+*.key
+model.tar.gz
+# Do not commit locally generated temporary outputs or logs
+*.log
