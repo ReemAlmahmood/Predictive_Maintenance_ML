@@ -8,6 +8,11 @@ AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository. DOI: 
 
 The six raw inputs are Type, Air temperature [K], Process temperature [K], Rotational speed [rpm], Torque [Nm], and Tool wear [min]. The target is Machine failure. Identifier fields and failure-mode indicators are not used as model features.
 
+## GitHub Repository
+Repository:
+https://github.com/ReemAlmahmood/Predictive_Maintenance_ML
+Commit ID: 8e201b0
+
 ## Main files
 
 - `05_Dataset/ai4i2020.csv`: Original AI4I 2020 dataset.
